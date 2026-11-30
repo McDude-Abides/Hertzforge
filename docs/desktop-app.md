@@ -278,6 +278,24 @@ links the images through `releases/latest/download/<name>`, which GitHub answers
 published release's asset of that name, so the page needs no change per release; its script fills
 the version, date and sizes from the GitHub API when the visitor's browser can reach it.
 
+## Homebrew
+
+`Casks/hertzforge.rb` installs the Mac app with Homebrew, from this repository as a tap:
+
+```bash
+brew tap hertzforge/hertzforge https://github.com/Hertzforge/Hertzforge
+brew install --cask hertzforge
+```
+
+It downloads `Hertzforge-macOS-AppleSilicon.dmg` or `Hertzforge-macOS-Intel.dmg`, whichever fits the
+Mac, through `releases/latest/download/`, as the site does, so a release needs no change to it. Its
+version is `:latest` and its checksum unchecked for the same reason: a pinned checksum would need a
+commit to main after every tag. The image is signed and notarized, and Homebrew assesses it with
+Gatekeeper when it installs. `brew uninstall --zap` also removes the app's settings, logs and web view
+storage, named after its identifier; the run data folder is never touched.
+`tools/tests/test_homebrew_cask.py` fails when the cask and the build disagree on the image names, the
+app's name, its identifier or the oldest macOS.
+
 ## Updates
 
 Check for Updates, in the shell's command palette, asks the Tauri updater: it reads the latest

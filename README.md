@@ -11,6 +11,13 @@ The desktop app, from [hertzforge.com](https://hertzforge.com) or the
 toolset: the interface, the analysis and control services, and its own Python.
 It needs nothing else installed, and it is the only way to run a test.
 
+On a Mac it also installs with Homebrew:
+
+```
+brew tap hertzforge/hertzforge https://github.com/Hertzforge/Hertzforge
+brew install --cask hertzforge
+```
+
 The `hertzforge` package on PyPI is the analysis side. Run `hertzforge` with no
 command and it opens the interface in your browser, with everything but
 Acquire & Control and Simulate: projects, imports, processing, specifications,

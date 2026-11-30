@@ -201,6 +201,8 @@ jobs:
           path: images
       # Each artifact keeps the bundle folders it was uploaded from (dmg/, macos/, deb/,
       # appimage/), so the files are brought up to one level first.
+      # The Homebrew cask (Casks/hertzforge.rb) downloads the .dmg names; a rename
+      # here is one there (tools/tests/test_homebrew_cask.py).
       - name: Stable names
         run: |
           cd images
